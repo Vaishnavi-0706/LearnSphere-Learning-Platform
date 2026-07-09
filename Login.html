@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F1B16;
+    --ink-soft:#2B241D;
+    --paper:#FFF8ED;
+    --paper-dim:#F3E9D6;
+    --saffron:#FF9F1C;
+    --saffron-deep:#E27E00;
+    --basil:#4C7A3E;
+    --chili:#D64550;
+    --taupe:#8A7A67;
+    --line: rgba(31,27,22,0.14);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    display:grid;
+    grid-template-columns: 1.05fr 1fr;
+    min-height:100vh;
+  }
+
+  /* ---------- LEFT: signature panel ---------- */
+  .stage{
+    position:relative;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,159,28,0.16), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(76,122,62,0.18), transparent 50%),
+      var(--ink);
+    color:var(--paper);
+    padding:64px 56px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    overflow:hidden;
+    animation: fadeUp .7s ease both;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--saffron);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:1px;
+    background:var(--saffron);
+    display:inline-block;
+  }
+
+  .stage h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(40px, 5vw, 64px);
+    line-height:1.03;
+    margin:28px 0 18px;
+    letter-spacing:-0.01em;
+  }
+  .stage h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--saffron);
+  }
+
+  .stage p.lede{
+    max-width:38ch;
+    color:rgba(255,248,237,0.72);
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  /* order ticket list */
+  .ticket{
+    margin-top:44px;
+    border-top:1px dashed rgba(255,248,237,0.28);
+    padding-top:22px;
+  }
+  .ticket-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:rgba(255,248,237,0.5);
+    margin-bottom:14px;
+  }
+  .ticket-row{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    font-size:15px;
+    padding:7px 0;
+    color:rgba(255,248,237,0.88);
+  }
+  .ticket-row .dish{ white-space:nowrap; }
+  .ticket-row .leader{
+    flex:1;
+    border-bottom:1px dotted rgba(255,248,237,0.25);
+    transform:translateY(-4px);
+  }
+  .ticket-row .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--saffron);
+  }
+
+  .stage footer{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:rgba(255,248,237,0.4);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  /* ---------- RIGHT: auth ticket card ---------- */
+  .panel{
+    background:var(--paper-dim);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:48px 32px;
+  }
+
+  .card{
+    width:100%;
+    max-width:420px;
+    background:var(--paper);
+    position:relative;
+    box-shadow: 0 30px 60px -25px rgba(31,27,22,0.35);
+    animation: fadeUp .7s .1s ease both;
+  }
+
+  /* perforation notch effect top */
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:10px;
+    background-image: radial-gradient(circle at 12px 0, transparent 7px, var(--paper-dim) 7.5px);
+    background-size: 24px 10px;
+    background-repeat:repeat-x;
+    transform:translateY(-1px);
+  }
+
+  .tabs{
+    display:flex;
+    border-bottom:1px solid var(--line);
+    padding:0 28px;
+    margin-top:14px;
+  }
+  .tab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:var(--taupe);
+    padding:16px 0;
+    margin-right:28px;
+    position:relative;
+  }
+  .tab.active{ color:var(--ink); }
+  .tab.active::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-1px;
+    height:2px;
+    background:var(--chili);
+  }
+
+  .form-area{ padding:32px 28px 36px; }
+
+  .form-panel{ display:none; animation: fadeUp .35s ease both; }
+  .form-panel.active{ display:block; }
+
+  .kicker{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:22px;
+    margin:0 0 6px;
+  }
+  .sub{
+    font-size:14px;
+    color:var(--taupe);
+    margin:0 0 26px;
+    line-height:1.5;
+  }
+
+  .field{ margin-bottom:18px; }
+  .field label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--taupe);
+    margin-bottom:7px;
+  }
+  .field input{
+    width:100%;
+    border:1px solid var(--line);
+    background:#fff;
+    padding:12px 13px;
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    border-radius:2px;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .field input:focus{
+    border-color:var(--saffron-deep);
+    box-shadow:0 0 0 3px rgba(255,159,28,0.18);
+  }
+  .field .hint{
+    font-size:12px;
+    color:var(--chili);
+    margin-top:6px;
+    min-height:14px;
+  }
+
+  .row-between{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    margin:-4px 0 22px;
+  }
+  .remember{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:var(--taupe);
+  }
+  .remember input{ accent-color:var(--basil); }
+  .forgot{ color:var(--basil); text-decoration:none; font-weight:500; }
+  .forgot:hover{ text-decoration:underline; }
+
+  button.submit{
+    width:100%;
+    padding:14px;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    border-radius:2px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    cursor:pointer;
+    position:relative;
+    transition:transform .12s ease, background .15s ease;
+  }
+  button.submit:hover{ background:var(--saffron-deep); }
+  button.submit:active{ transform:scale(0.98); }
+
+  .switch-line{
+    text-align:center;
+    font-size:13.5px;
+    color:var(--taupe);
+    margin-top:20px;
+  }
+  .switch-line button{
+    background:none;
+    border:none;
+    color:var(--chili);
+    font-weight:600;
+    cursor:pointer;
+    font-size:13.5px;
+    padding:0;
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+
+  .toast{
+    position:fixed;
+    bottom:26px; left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:.04em;
+    padding:13px 22px;
+    border-radius:3px;
+    border-left:3px solid var(--basil);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    z-index:10;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+
+  @media (max-width: 880px){
+    .wrap{ grid-template-columns:1fr; }
+    .stage{ padding:44px 28px; }
+    .ticket{ display:none; }
+    .panel{ padding:36px 20px 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- LEFT: brand / signature stage -->
+  <section class="stage">
+    <div>
+      <div class="eyebrow">Foodie · Table for one</div>
+      <h1>Good taste,<br><em>starts</em> here.</h1>
+      <p class="lede">Save the recipes you'll actually cook, track the spots worth going back to, and keep your kitchen notes in one place.</p>
+
+      <div class="ticket">
+        <div class="ticket-title">On the pass tonight</div>
+        <div class="ticket-row"><span class="dish">Brown butter miso pasta</span><span class="leader"></span><span class="tag">18 min</span></div>
+        <div class="ticket-row"><span class="dish">Charred corn &amp; feta salad</span><span class="leader"></span><span class="tag">12 min</span></div>
+        <div class="ticket-row"><span class="dish">Smoky black bean tacos</span><span class="leader"></span><span class="tag">25 min</span></div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Est. weeknight kitchen</span>
+      <span>No. 04 / 26</span>
+    </footer>
+  </section>
+
+  <!-- RIGHT: auth card -->
+  <section class="panel">
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" id="tabLogin" type="button">Log in</button>
+        <button class="tab" id="tabSignup" type="button">Sign up</button>
+      </div>
+
+      <div class="form-area">
+
+        <!-- LOGIN -->
+        <div class="form-panel active" id="loginPanel">
+          <p class="kicker">Welcome back.</p>
+          <p class="sub">Sign in to get back to your saved recipes and lists.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" placeholder="you@example.com" required>
+              <div class="hint" id="loginEmailHint"></div>
+            </div>
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="••••••••" required>
+              <div class="hint" id="loginPasswordHint"></div>
+            </div>
+
+            <div class="row-between">
+              <label class="remember"><input type="checkbox"> Remember me</label>
+              <a href="#" class="forgot">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="submit">Sign in</button>
+          </form>
+
+          <p class="switch-line">New to Foodie? <button type="button" id="goSignup">Create an account</button></p>
+        </div>
+
+        <!-- SIGN UP -->
+        <div class="form-panel" id="signupPanel">
+          <p class="kicker">Set your table.</p>
+          <p class="sub">Create an account to start saving recipes and places.</p>
+
+          <form id="signupForm" novalidate>
+            <div class="field">
+              <label for="signupName">Full name</label>
+              <input type="text" id="signupName" placeholder="Jordan Rivera" required>
+            </div>
+            <div class="field">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" placeholder="you@example.com" required>
+              <div class="hint" id="signupEmailHint"></div>
+            </div>
+            <div class="field">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" placeholder="At least 8 characters" required>
+            </div>
+            <div class="field">
+              <label for="signupConfirm">Confirm password</label>
+              <input type="password" id="signupConfirm" placeholder="••••••••" required>
+              <div class="hint" id="signupConfirmHint"></div>
+            </div>
+
+            <button type="submit" class="submit">Create account</button>
+          </form>
+
+          <p class="switch-line">Already have an account? <button type="button" id="goLogin">Log in</button></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const tabLogin = document.getElementById('tabLogin');
+  const tabSignup = document.getElementById('tabSignup');
+  const loginPanel = document.getElementById('loginPanel');
+  const signupPanel = document.getElementById('signupPanel');
+  const toast = document.getElementById('toast');
+
+  function showLogin(){
+    tabLogin.classList.add('active');
+    tabSignup.classList.remove('active');
+    loginPanel.classList.add('active');
+    signupPanel.classList.remove('active');
+  }
+  function showSignup(){
+    tabSignup.classList.add('active');
+    tabLogin.classList.remove('active');
+    signupPanel.classList.add('active');
+    loginPanel.classList.remove('active');
+  }
+
+  tabLogin.addEventListener('click', showLogin);
+  tabSignup.addEventListener('click', showSignup);
+  document.getElementById('goSignup').addEventListener('click', showSignup);
+  document.getElementById('goLogin').addEventListener('click', showLogin);
+
+  function flashToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(flashToast._t);
+    flashToast._t = setTimeout(()=> toast.classList.remove('show'), 2600);
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('loginEmail');
+    const password = document.getElementById('loginPassword');
+    const emailHint = document.getElementById('loginEmailHint');
+    const passwordHint = document.getElementById('loginPasswordHint');
+    emailHint.textContent = '';
+    passwordHint.textContent = '';
+
+    let ok = true;
+    if(!emailPattern.test(email.value)){
+      emailHint.textContent = 'Enter a valid email address.';
+      ok = false;
+    }
+    if(password.value.length < 1){
+      passwordHint.textContent = 'Enter your password.';
+      ok = false;
+    }
+    if(ok){
+      flashToast('Signed in — welcome back.');
+      this.reset();
+    }
+  });
+
+  document.getElementById('signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('signupEmail');
+    const password = document.getElementById('signupPassword');
+    const confirm = document.getElementById('signupConfirm');
+    const emailHint = document.getElementById('signupEmailHint');
+    const confirmHint = document.getElementById('signupConfirmHint');
+    emailHint.textContent = '';
+    confirmHint.textContent = '';
+
+    let ok = true;
+    if(!emailPattern.test(email.value)){
+      emailHint.textContent = 'Enter a valid email address.';
+      ok = false;
+    }
+    if(password.value.length < 8){
+      confirmHint.textContent = '';
+      ok = false;
+      document.getElementById('signupPassword').nextElementSibling ? null : null;
+    }
+    if(password.value !== confirm.value){
+      confirmHint.textContent = 'Passwords do not match.';
+      ok = false;
+    }
+    if(ok){
+      flashToast('Account created — enjoy the kitchen.');
+      this.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
