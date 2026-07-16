@@ -1,0 +1,99 @@
+LearnSphere Learning Platform
+============================
+
+Project idea
+------------
+LearnSphere is a responsive learning-platform dashboard built for students who
+want to discover courses, continue active learning, and track progress through
+course topics. The interface focuses on a clean, modern experience with course
+search, category filtering, progress indicators, and a detailed course view.
+
+Main features
+-------------
+- Dashboard home page with a learning overview and achievement statistics.
+- Hero section that guides the learner to the course catalogue.
+- "Continue learning" section for courses currently in progress.
+- Search courses by title.
+- Filter courses by category: Development, Cloud, Design, and DevOps.
+- Course cards that show category, status, lesson count, description, and
+  progress percentage.
+- Individual course details pages at /courses/:courseId.
+- Topic checklist on each course details page.
+- Course-topic completion is saved in the browser using localStorage.
+- Responsive navigation for desktop and mobile screens.
+- Empty-state message when a search or category filter returns no courses.
+
+Technology stack
+----------------
+- React 19 for the user interface.
+- Vite for development and production builds.
+- React Router for page routing.
+- Tailwind CSS for utility-first styling.
+- Lucide React for interface icons.
+- localStorage for browser-based course-progress persistence.
+
+Project structure
+-----------------
+src/
+  main.jsx                  Application entry point.
+  App.jsx                   Routes and dashboard page logic.
+  index.css                 Global styles, fonts, Tailwind setup, and shared
+                            section-heading styles.
+  App.css                   Legacy template styles currently retained in the
+                            project.
+  components/
+    Navbar.jsx              Desktop and mobile navigation.
+    HeroSection.jsx         Welcome banner and learning call to action.
+    StatsCard.jsx            Reusable statistic-card component.
+    SearchBar.jsx            Course-title search input.
+    CategoryFilter.jsx       Category selection buttons.
+    CourseGrid.jsx           Responsive grid of course cards.
+    CourseCard.jsx           Course summary, progress, and action button.
+    CourseDetails.jsx        Course topic checklist and saved progress view.
+    Footer.jsx               Footer navigation and social links.
+  data/
+    courses.js               Static course catalogue and optional topic lists.
+  assets/                    Local image and SVG assets.
+public/                      Public icons and favicon.
+
+Application flow
+----------------
+1. main.jsx renders the App component inside React StrictMode.
+2. App.jsx provides BrowserRouter and defines these routes:
+   - /                 Dashboard
+   - /courses/:courseId Course details page
+3. The dashboard reads the course catalogue from src/data/courses.js.
+4. Search text and selected category filter the catalogue in real time.
+5. Selecting a course opens its details page.
+6. Completing or uncompleting a topic updates the visible progress percentage
+   and stores the result under a course-specific localStorage key.
+
+Course data model
+-----------------
+Each course includes:
+- id: unique numeric identifier.
+- title: course name.
+- description: short course summary.
+- category: course area.
+- image: course-cover image URL.
+- progress: initial completion percentage.
+- status: In Progress, Completed, or Not Started.
+- lessons: displayed lesson count.
+- topics: optional detailed lesson/topic list for the course page.
+
+How to run the project
+----------------------
+1. Install dependencies: npm install
+2. Start development server: npm run dev
+3. Create production build: npm run build
+4. Preview production build: npm run preview
+5. Run linting: npm run lint
+
+Future improvements
+-------------------
+- Add user authentication and separate learner profiles.
+- Replace static course data with an API and database.
+- Add real video lessons, quizzes, certificates, and instructor profiles.
+- Persist course progress on the server for cross-device access.
+- Add a learner profile page, notifications, bookmarks, and recommendations.
+- Add tests for components, routes, filtering, and progress persistence.
