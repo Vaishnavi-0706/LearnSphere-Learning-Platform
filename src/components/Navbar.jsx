@@ -1,0 +1,9 @@
+import { Menu, Search, X } from 'lucide-react'
+const links = [{ label: 'Home', href: '#home' }, { label: 'Explore courses', href: '#courses' }, { label: 'My learning', href: '#learning' }, { label: 'Profile', href: '#footer' }]
+export default function Navbar({ mobileOpen, setMobileOpen }) {
+  const go = () => setMobileOpen(false)
+  return <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+    {/* <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-2 sm:px-6 lg:px-8"> */}
+    <nav className="flex h-18 w-full items-center justify-between px-4">
+      <a href="#home" className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-slate-900"><span className="grid h-8 w-8 place-items-center rounded-xl bg-indigo-600 text-sm text-white">L</span>LearnSphere</a><div className="hidden items-center gap-7 md:flex">{links.map((link) => <a key={link.label} href={link.href} className="text-sm font-semibold text-slate-600 transition hover:text-indigo-600">{link.label}</a>)}</div><div className="hidden items-center gap-4 md:flex"><a href="#courses" aria-label="Search courses" className="text-slate-500 transition hover:text-indigo-600"><Search size={20} /></a><button className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-sm font-bold text-white" aria-label="Open profile">VS</button></div><button onClick={() => setMobileOpen(!mobileOpen)} className="rounded-lg p-2 text-slate-700 md:hidden" aria-label="Toggle menu">{mobileOpen ? <X /> : <Menu />}</button></nav>{mobileOpen && <div className="border-t border-slate-100 bg-white px-4 py-4 md:hidden">{links.map((link) => <a onClick={go} key={link.label} href={link.href} className="block rounded-xl px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">{link.label}</a>)}</div>}</header>
+}
