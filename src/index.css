@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme { --font-sans: 'DM Sans', sans-serif; --font-display: 'Outfit', sans-serif; --color-brand: #4f46e5; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: 'DM Sans', sans-serif; }
+button, input { font: inherit; }
+.section-kicker { color: #4f46e5; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.section-title { margin-top: .25rem; font-family: 'Outfit', sans-serif; font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
