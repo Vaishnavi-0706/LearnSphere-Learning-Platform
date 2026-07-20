@@ -22,6 +22,22 @@ Open the local address shown by Vite. To create a production build, run `npm run
 - Responsive grid layouts: 1 column on mobile, 2 on tablet, 3 on desktop
 - Custom Google Fonts: Outfit for headings and DM Sans for body text
 
+## Advanced Tailwind CSS Assignment
+
+- **Feature 1 — Course Details Modal:** Every course card now opens an accessible responsive dialog. It has a fixed full-screen overlay, Escape and overlay-click dismissal, an icon-only labelled close control, internal vertical scrolling, visible keyboard focus, and responsive width/spacing.
+- **Feature 2 — Notification Center:** The sticky navbar includes an accessible bell button with an unread badge and a responsive, scrollable notification panel. Six notifications demonstrate safe conditional read/unread Tailwind styles and can be marked read.
+- **Branch:** `feature/advanced-tailwind-ui`
+
+### UI problems identified and fixed
+
+1. **Spacing/alignment:** Course actions previously occupied a single full-width row. They now use a responsive two-button grid, so Continue and View Details align consistently.
+2. **Responsive layout:** The navbar container previously spanned the full window without breakpoint padding. It now uses the shared max-width and responsive gutter scale, while the notification panel is constrained to the viewport.
+3. **Overflow/layering:** Long dialog content could be inaccessible. The modal now has a `max-h` viewport boundary with `overflow-y-auto` and a `z-50` fixed overlay above the sticky `z-40` header.
+
+### Tailwind concepts practiced
+
+`fixed`, `sticky`, `relative`, `absolute`, z-index layers, mobile-first breakpoints, `max-h-*`, `overflow-y-auto`, conditional class strings, `sr-only`, and hover/focus/active variants. Styling remains utility-first; the small global CSS file only defines fonts and shared typography tokens rather than component-style replacements.
+
 ## Project structure
 
 ```
